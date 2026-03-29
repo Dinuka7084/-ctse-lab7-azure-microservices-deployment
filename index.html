@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Azure Microservices Lab</title>
+</head>
+<body>
+  <h1>Azure Microservices Lab</h1>
+  <button onclick="checkHealth()">Check Gateway</button>
+
+  <p id="result"></p>
+
+  <script>
+    function checkHealth() {
+      fetch("https://gateway.yellowpond-f1139a68.centralindia.azurecontainerapps.io/health")
+      .then(res => res.json())
+      .then(data => {
+        document.getElementById("result").innerText = JSON.stringify(data);
+      });
+    }
+  </script>
+</body>
+</html>
